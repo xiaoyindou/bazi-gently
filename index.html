@@ -188,11 +188,8 @@
   <div class="waitlist" id="waitlist">
     <h2>Be first to draw your card</h2>
     <p>We are opening to a small first group. Join the waitlist and we will send your full element reading — free — when your invitation is ready.</p>
-    <form id="wl-form">
-      <input type="email" id="wl-email" placeholder="you@example.com" required>
-      <button class="btn" type="submit">Join the waitlist</button>
-    </form>
-    <div id="wl-msg"></div>
+    <iframe src="https://bazigently.substack.com/embed" width="100%" height="160" style="border:0;background:transparent;max-width:480px" frameborder="0" scrolling="no" title="Subscribe to BaZi, gently"></iframe>
+    <div id="wl-msg">One gentle card a day, by email. Free while we open. Unsubscribe anytime.</div>
   </div>
 
   <footer>
@@ -236,24 +233,7 @@ function reveal(){
     '<p class="fine" style="margin-top:14px">Want your full Four Pillars pattern and your current life chapter? <a href="#waitlist" style="color:var(--accent)">Join the waitlist</a> — the first reading is free.</p>';
   box.scrollIntoView({behavior:'smooth', block:'center'});
 }
-// Waitlist: set FORM_ENDPOINT to your form service URL (e.g. Formspree/Tally) before publishing.
-var FORM_ENDPOINT = "https://formsubmit.co/ajax/zhyhe0430@gmail.com";
-document.getElementById('wl-form').addEventListener('submit', function(ev){
-  ev.preventDefault();
-  var email = document.getElementById('wl-email').value.trim();
-  var msg = document.getElementById('wl-msg');
-  if(!email) return;
-  if(FORM_ENDPOINT){
-    fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email:email})})
-      .then(function(){ msg.textContent='You are on the list. Your first card is being prepared. ☽'; })
-      .catch(function(){ msg.textContent='Something flickered. Please try again in a moment.'; });
-  } else {
-    // Demo mode: no backend connected yet.
-    try{ var list=JSON.parse(localStorage.getItem('bazi-waitlist')||'[]'); list.push(email); localStorage.setItem('bazi-waitlist',JSON.stringify(list)); }catch(e){}
-    msg.textContent='You are on the list. Your first card is being prepared. ☽';
-  }
-  document.getElementById('wl-email').value='';
-});
+// Waitlist is the Substack subscribe embed above (bazigently.substack.com).
 </script>
 </body>
 </html>
