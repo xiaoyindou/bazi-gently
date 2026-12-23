@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BaZi, gently — Your energy pattern, read the Chinese way</title>
+<meta name="description" content="BaZi is the Chinese art of reading your energy pattern from the moment you were born. A daily card, a softer way to read your fate. Join the waitlist.">
+<style>
+  :root{--ink:#f2efe9;--bg:#050505;--panel:#0b0b0c;--line:#2a2a2c;--muted:#9a958c;--accent:#ffffff;--gold:#c8b98a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+  body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 12% 22%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 78% 14%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 34% 66%,#ddd 50%,transparent 51%),radial-gradient(1px 1px at 58% 38%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 88% 72%,#ccc 50%,transparent 51%),radial-gradient(1.5px 1.5px at 6% 84%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 46% 8%,#bbb 50%,transparent 51%),radial-gradient(1px 1px at 66% 90%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 24% 46%,#999 50%,transparent 51%),radial-gradient(1px 1px at 93% 42%,#fff 50%,transparent 51%);opacity:.75}
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px;position:relative}
+  header{padding:28px 0;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+  .logo{font-size:20px;letter-spacing:.06em}
+  .logo b{font-weight:normal}
+  .logo span{color:var(--muted);font-style:italic}
+  .badge{font-family:Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 16px}
+  .hero{text-align:center;padding:76px 0 48px;position:relative}
+  .orbit{width:340px;height:340px;border:1px solid #222;border-radius:50%;position:absolute;left:50%;top:26px;transform:translateX(-50%);pointer-events:none}
+  .orbit:before{content:"";position:absolute;inset:44px;border:1px solid #1b1b1d;border-radius:50%}
+  .orbit:after{content:"☽";position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--bg);padding:0 10px;color:var(--gold);font-size:20px}
+  .hero .kicker{font-family:Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin-bottom:26px;position:relative}
+  h1{font-size:clamp(40px,7.5vw,68px);line-height:1.06;font-weight:normal;position:relative}
+  h1 em{font-style:italic;color:var(--gold)}
+  .sub{max-width:620px;margin:28px auto 0;font-size:18.5px;color:#c9c4ba;position:relative}
+  .sub b{color:#fff;font-weight:normal;border-bottom:1px solid var(--gold)}
+  .cta-row{margin-top:38px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative}
+  .btn{display:inline-block;background:#fff;color:#000;text-decoration:none;font-family:Helvetica,Arial,sans-serif;font-size:15px;letter-spacing:.04em;padding:15px 32px;border-radius:999px;border:1px solid #fff;cursor:pointer}
+  .btn:hover{background:var(--gold);border-color:var(--gold)}
+  .btn.ghost{background:transparent;color:#fff;border:1px solid #555}
+  .btn.ghost:hover{border-color:#fff;background:transparent}
+  .fine{margin-top:16px;font-size:13.5px;color:var(--muted);font-style:italic}
+  .card-demo{margin:52px auto 8px;max-width:560px;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:38px 40px;text-align:left;position:relative}
+  .card-demo:before{content:"✦";position:absolute;top:14px;right:18px;color:var(--gold);font-size:14px}
+  .card-demo .label{font-family:Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+  .card-demo h3{font-size:27px;font-weight:normal;line-height:1.3;margin:14px 0 14px}
+  .card-demo p{font-size:17px;color:#c9c4ba}
+  .card-demo .action{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);font-size:16px}
+  .card-demo .action b{color:var(--gold);font-weight:normal}
+  section{padding:60px 0;border-top:1px solid var(--line)}
+  h2{font-size:34px;font-weight:normal;text-align:center;margin-bottom:16px}
+  .lead{text-align:center;max-width:640px;margin:0 auto 40px;color:#c9c4ba;font-size:17px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;border:1px solid var(--line)}
+  .feat{background:transparent;padding:32px 28px;border-right:1px solid var(--line)}
+  .feat:last-child{border-right:none}
+  .feat .icon{font-size:24px;margin-bottom:16px;color:var(--gold)}
+  .feat h3{font-size:20px;font-weight:normal;margin-bottom:10px}
+  .feat p{color:#b7b1a6;font-size:15.5px}
+  .try{background:#080809}
+  .try-box{max-width:560px;margin:0 auto;text-align:center}
+  .try-box label{display:block;font-family:Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+  .dob{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .dob select{font-family:Georgia,serif;font-size:17px;padding:14px 16px;border:1px solid #444;border-radius:999px;background:#000;color:#fff;text-align:center;color-scheme:dark;appearance:none;-webkit-appearance:none;cursor:pointer}
+  .dob select:focus{outline:none;border-color:#fff}
+  #result{display:none;margin-top:30px;text-align:left}
+  .price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;max-width:640px;margin:0 auto}
+  .price{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:34px 30px;text-align:center}
+  .price.hot{border-color:#fff}
+  .price .plan{font-family:Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+  .price .amount{font-size:44px;margin:14px 0 4px}
+  .price .per{color:var(--muted);font-size:14px;margin-bottom:20px}
+  .price ul{list-style:none;text-align:left;font-size:15.5px;color:#c9c4ba}
+  .price li{padding:7px 0 7px 24px;position:relative;border-top:1px solid #1d1d1f}
+  .price li:before{content:"✦";position:absolute;left:2px;color:var(--gold);font-size:11px;top:11px}
+  .waitlist{background:#fff;color:#000;border-radius:4px;padding:54px 36px;text-align:center;margin:20px 0 10px}
+  .waitlist h2{color:#000}
+  .waitlist p{max-width:540px;margin:0 auto 30px;color:#444;font-size:17px}
+  .waitlist form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .waitlist input[type=email]{font-family:Helvetica,Arial,sans-serif;font-size:16px;padding:15px 22px;border-radius:999px;border:1px solid #bbb;background:#fff;color:#000;width:min(340px,100%)}
+  .waitlist .btn{background:#000;color:#fff;border-color:#000}
+  .waitlist .btn:hover{background:#333}
+  #wl-msg{margin-top:16px;font-style:italic;color:#6b5a2a;min-height:24px}
+  .story{max-width:680px;margin:0 auto;font-size:17.5px;color:#c9c4ba}
+  .story p{margin-bottom:16px}
+  .story .sig{font-style:italic;color:var(--gold)}
+  footer{padding:40px 0 52px;text-align:center;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line)}
+  footer p{max-width:640px;margin:0 auto 8px}
+  @media(max-width:640px){.feat{border-right:none;border-bottom:1px solid var(--line)}.feat:last-child{border-bottom:none}.orbit{width:260px;height:260px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><b>BaZi</b>, <span>gently</span></div>
+    <div class="badge">Coming soon</div>
+  </header>
+
+  <div class="hero">
+    <div class="orbit"></div>
+    <div class="kicker">The Chinese art of energy patterns</div>
+    <h1>You are not weak.<br>Your battery is just <em>smaller</em>.</h1>
+    <p class="sub">For centuries in China, <b>BaZi</b> has read a person's energy pattern from the moment they were born — your element, your season, the chapter of life you are in. We translate that language into a daily card and a companion that remembers you. <b>No doom. No scare tactics. Just a softer way to read your fate.</b></p>
+    <div class="cta-row">
+      <a class="btn" href="#try">See your element — free</a>
+      <a class="btn ghost" href="#waitlist">Join the waitlist</a>
+    </div>
+    <p class="fine">Free daily card at launch · Cancel anytime · 18+</p>
+
+    <div class="card-demo">
+      <div class="label">Today's energy weather · Sample card</div>
+      <h3>Metal is strong today. Your soft Wood feels it first.</h3>
+      <p>Words land sharper than they are meant. It is not you being too sensitive — sensitive people simply receive the signal before everyone else.</p>
+      <p class="action"><b>One small thing:</b> say less, finish one small task, and let messages wait until tomorrow. Your season is for rooting, not blooming.</p>
+    </div>
+  </div>
+
+  <section>
+    <h2>Three quiet rituals</h2>
+    <p class="lead">Western astrology tells you your sign. BaZi tells you your element, your energy, and which 10-year chapter of life you are walking through.</p>
+    <div class="grid">
+      <div class="feat">
+        <div class="icon">☉</div>
+        <h3>A card every morning</h3>
+        <p>Your element, today's energy weather, one sentence that names what you feel, and one small thing you can actually do. Made to screenshot, made to send to a friend.</p>
+      </div>
+      <div class="feat">
+        <div class="icon">☽</div>
+        <h3>A companion that remembers</h3>
+        <p>Draw a temple lot when anxiety spikes, then talk it through. It remembers your relationships, your work, what kept you up last week — and answers in the language of your pattern, not generic horoscopes.</p>
+      </div>
+      <div class="feat">
+        <div class="icon">♄</div>
+        <h3>Your life, in chapters</h3>
+        <p>BaZi reads life in 10-year seasons. Are you in a season for rooting or for blooming? For guarding your energy or spending it? Know your chapter, stop blaming yourself for the weather.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="try" id="try">
+  <div class="wrap">
+    <div class="try-box">
+      <h2>What is your element?</h2>
+      <p class="lead">In BaZi, the year you were born carries an element — Wood, Fire, Earth, Metal, or Water. It is the first line of your pattern.</p>
+      <label>Your date of birth</label>
+      <div class="dob">
+        <select id="dob-month" aria-label="Birth month"></select>
+        <select id="dob-day" aria-label="Birth day"></select>
+        <select id="dob-year" aria-label="Birth year"></select>
+      </div>
+      <div style="margin-top:18px"><button class="btn" onclick="reveal()">Reveal my element</button></div>
+      <div id="result" class="card-demo"></div>
+      <p class="fine">A taste, not the full reading. Your complete pattern uses your birth year, month, day, and hour — the Four Pillars.</p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section>
+    <h2>Gentle pricing, no traps</h2>
+    <p class="lead">Other apps charge by the week and hide the cancel button. We would rather you stay because the card helps.</p>
+    <div class="price-grid">
+      <div class="price">
+        <div class="plan">Free</div>
+        <div class="amount">$0</div>
+        <div class="per">forever</div>
+        <ul>
+          <li>Your element and energy type</li>
+          <li>Daily energy weather card</li>
+          <li>Compatibility preview</li>
+        </ul>
+      </div>
+      <div class="price hot">
+        <div class="plan">Companion</div>
+        <div class="amount">$6.99</div>
+        <div class="per">per month · or $39.99 / year</div>
+        <ul>
+          <li>AI companion that remembers you</li>
+          <li>Temple lot draws, anytime</li>
+          <li>Full compatibility readings</li>
+          <li>Your 10-year chapter report</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="story">
+      <h2 style="text-align:left">From Shanghai, with a softer language</h2>
+      <p>I grew up watching people around me check the almanac before a wedding, draw a lot at the temple before a hard decision, and describe themselves not as unlucky, but as <i>soft-energy people</i> — sensitive, easily drained, feeling everything first.</p>
+      <p>That language never blamed anyone. It just said: know your pattern, know your season, spend your energy where it grows.</p>
+      <p>BaZi, gently is my attempt to translate that language for you — faithfully, and without the fear.</p>
+      <p class="sig">— Rupert, Shanghai</p>
+    </div>
+  </section>
+
+  <div class="waitlist" id="waitlist">
+    <h2>Be first to draw your card</h2>
+    <p>We are opening to a small first group. Join the waitlist and we will send your full element reading — free — when your invitation is ready.</p>
+    <form id="wl-form">
+      <input type="email" id="wl-email" placeholder="you@example.com" required>
+      <button class="btn" type="submit">Join the waitlist</button>
+    </form>
+    <div id="wl-msg"></div>
+  </div>
+
+  <footer>
+    <p>BaZi, gently is for reflection and entertainment. It does not predict your future, and it is not medical, financial, or psychological advice. For ages 18 and over.</p>
+    <p>© 2026 BaZi, gently · Made in Shanghai</p>
+  </footer>
+</div>
+
+<script>
+// Year-element cycle: 1984 was a Wood year (Jia Zi). Stems cycle Wood,Wood,Fire,Fire,Earth,Earth,Metal,Metal,Water,Water.
+var ELEMENTS = [
+  {name:"Wood", zh:"木", title:"Soft Wood energy", text:"You grow toward people the way plants grow toward light — quietly, and you cannot help it. Crowds drain you, one true friend restores you. Your gift is sensing what others need before they say it. Your lesson is remembering you need things too.", action:"Today: water yourself first. One hour with no messages, no explaining."},
+  {name:"Fire", zh:"火", title:"Warm Fire energy", text:"You light up rooms and then wonder why you are exhausted by evening. Your warmth is real, and so is the cost. You do not need to shine less — you need somewhere to set the flame down.", action:"Today: one plan, not three. Let the evening be unlit and unhurried."},
+  {name:"Earth", zh:"土", title:"Steady Earth energy", text:"Everyone leans on you because you do not move. What they miss is that mountains also erode, slowly and silently. Your steadiness is a gift you keep giving away for free.", action:"Today: let one small thing be someone else's problem. Watch the sky not fall."},
+  {name:"Metal", zh:"金", title:"Clear Metal energy", text:"You feel disorder in your body — a messy room, a vague answer, a promise half-kept. Your clarity cuts, including toward yourself. Precision is your strength; mercy is your practice.", action:"Today: finish one thing completely instead of polishing five. Then stop."},
+  {name:"Water", zh:"水", title:"Deep Water energy", text:"You think in currents nobody else can see, and you absorb the mood of every room you enter. Still water looks calm and runs deepest. You do not need to be louder — you need banks, so you do not flood.", action:"Today: one boundary, kindly said. Then go somewhere quiet and let the surface settle."}
+];
+(function(){
+  var months=['Month','January','February','March','April','May','June','July','August','September','October','November','December'];
+  var m=document.getElementById('dob-month'),d=document.getElementById('dob-day'),y=document.getElementById('dob-year');
+  months.forEach(function(name,i){var o=document.createElement('option');o.value=i;o.textContent=name;if(i===0)o.disabled=true;m.appendChild(o);});
+  var o0=document.createElement('option');o0.value=0;o0.textContent='Day';o0.disabled=true;d.appendChild(o0);
+  for(var i=1;i<=31;i++){var o=document.createElement('option');o.value=i;o.textContent=i;d.appendChild(o);}
+  var y0=document.createElement('option');y0.value=0;y0.textContent='Year';y0.disabled=true;y.appendChild(y0);
+  for(var yr=2008;yr>=1940;yr--){var o=document.createElement('option');o.value=yr;o.textContent=yr;y.appendChild(o);}
+  m.selectedIndex=0;d.selectedIndex=0;y.selectedIndex=0;
+})();
+function reveal(){
+  var box = document.getElementById('result');
+  var month=parseInt(document.getElementById('dob-month').value,10);
+  var day=parseInt(document.getElementById('dob-day').value,10);
+  var year=parseInt(document.getElementById('dob-year').value,10);
+  if(!month||!day||!year){ box.style.display='block'; box.innerHTML='<p>Please choose your month, day, and year of birth first.</p>'; return; }
+  var idx = Math.floor((((year - 1984) % 10) + 10) % 10 / 2);
+  var e = ELEMENTS[idx];
+  box.style.display='block';
+  box.innerHTML = '<div class="label">Your birth-year element</div>' +
+    '<h3>' + e.name + ' ' + e.zh + ' — ' + e.title + '</h3>' +
+    '<p>' + e.text + '</p>' +
+    '<p class="action"><b>One small thing:</b> ' + e.action.replace('Today: ','') + '</p>' +
+    '<p class="fine" style="margin-top:14px">Want your full Four Pillars pattern and your current life chapter? <a href="#waitlist" style="color:var(--accent)">Join the waitlist</a> — the first reading is free.</p>';
+  box.scrollIntoView({behavior:'smooth', block:'center'});
+}
+// Waitlist: set FORM_ENDPOINT to your form service URL (e.g. Formspree/Tally) before publishing.
+var FORM_ENDPOINT = "https://formsubmit.co/ajax/zhyhe0430@gmail.com";
+document.getElementById('wl-form').addEventListener('submit', function(ev){
+  ev.preventDefault();
+  var email = document.getElementById('wl-email').value.trim();
+  var msg = document.getElementById('wl-msg');
+  if(!email) return;
+  if(FORM_ENDPOINT){
+    fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email:email})})
+      .then(function(){ msg.textContent='You are on the list. Your first card is being prepared. ☽'; })
+      .catch(function(){ msg.textContent='Something flickered. Please try again in a moment.'; });
+  } else {
+    // Demo mode: no backend connected yet.
+    try{ var list=JSON.parse(localStorage.getItem('bazi-waitlist')||'[]'); list.push(email); localStorage.setItem('bazi-waitlist',JSON.stringify(list)); }catch(e){}
+    msg.textContent='You are on the list. Your first card is being prepared. ☽';
+  }
+  document.getElementById('wl-email').value='';
+});
+</script>
+</body>
+</html>
