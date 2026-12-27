@@ -199,6 +199,11 @@
 </div>
 
 <script>
+  // Counting (2026-12-27): src entry, tool use, waitlist view. Counts only, never birth date or result.
+var SRC=(function(){try{var s=new URLSearchParams(location.search).get('src')||'';return /^[a-z0-9-]{1,32}$/.test(s)?s:'direct';}catch(e){return 'direct';}})();
+function gcEvent(path){try{if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:path,event:true});}else{window.addEventListener('load',function(){setTimeout(function(){if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:path,event:true});},800);});}}catch(e){}}
+gcEvent('src/'+SRC);
+(function(){var wl=document.getElementById('waitlist');if(wl&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){gcEvent('waitlist/view');gcEvent('waitlist/view/'+SRC);io.disconnect();}});},{threshold:0.3});io.observe(wl);}})();
 // Year-element cycle: 1984 was a Wood year (Jia Zi). Stems cycle Wood,Wood,Fire,Fire,Earth,Earth,Metal,Metal,Water,Water.
 var ELEMENTS = [
   {name:"Wood", zh:"木", title:"Soft Wood energy", text:"You grow toward people the way plants grow toward light — quietly, and you cannot help it. Crowds drain you, one true friend restores you. Your gift is sensing what others need before they say it. Your lesson is remembering you need things too.", action:"Today: water yourself first. One hour with no messages, no explaining."},
@@ -222,7 +227,7 @@ function reveal(){
   var month=parseInt(document.getElementById('dob-month').value,10);
   var day=parseInt(document.getElementById('dob-day').value,10);
   var year=parseInt(document.getElementById('dob-year').value,10);
-  if(!month||!day||!year){ box.style.display='block'; box.innerHTML='<p>Please choose your month, day, and year of birth first.</p>'; return; }
+  if(!month||!day||!year){ gcEvent('tool/invalid'); box.style.display='block'; box.innerHTML='<p>Please choose your month, day, and year of birth first.</p>'; return; } gcEvent('tool/reveal'); gcEvent('tool/reveal/'+SRC);
   var idx = Math.floor((((year - 1984) % 10) + 10) % 10 / 2);
   var e = ELEMENTS[idx];
   box.style.display='block';
