@@ -199,7 +199,7 @@
 </div>
 
 <script>
-  // Counting (2026-12-27): src entry, tool use, waitlist view. Counts only, never birth date or result.
+// Counting (2026-12-27): src entry, tool use, waitlist view. Counts only, never birth date or result.
 var SRC=(function(){try{var s=new URLSearchParams(location.search).get('src')||'';return /^[a-z0-9-]{1,32}$/.test(s)?s:'direct';}catch(e){return 'direct';}})();
 function gcEvent(path){try{if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:path,event:true});}else{window.addEventListener('load',function(){setTimeout(function(){if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:path,event:true});},800);});}}catch(e){}}
 gcEvent('src/'+SRC);
@@ -227,7 +227,8 @@ function reveal(){
   var month=parseInt(document.getElementById('dob-month').value,10);
   var day=parseInt(document.getElementById('dob-day').value,10);
   var year=parseInt(document.getElementById('dob-year').value,10);
-  if(!month||!day||!year){ gcEvent('tool/invalid'); box.style.display='block'; box.innerHTML='<p>Please choose your month, day, and year of birth first.</p>'; return; } gcEvent('tool/reveal'); gcEvent('tool/reveal/'+SRC);
+  if(!month||!day||!year){ gcEvent('tool/invalid'); box.style.display='block'; box.innerHTML='<p>Please choose your month, day, and year of birth first.</p>'; return; }
+  gcEvent('tool/reveal'); gcEvent('tool/reveal/'+SRC);
   var idx = Math.floor((((year - 1984) % 10) + 10) % 10 / 2);
   var e = ELEMENTS[idx];
   box.style.display='block';
@@ -235,7 +236,8 @@ function reveal(){
     '<h3>' + e.name + ' ' + e.zh + ' — ' + e.title + '</h3>' +
     '<p>' + e.text + '</p>' +
     '<p class="action"><b>One small thing:</b> ' + e.action.replace('Today: ','') + '</p>' +
-    '<p class="fine" style="margin-top:14px">Want your full Four Pillars pattern and your current life chapter? <a href="#waitlist" style="color:var(--accent)">Join the waitlist</a> — the first reading is free.</p>';
+    '<p style="margin-top:16px;color:var(--accent)">Tomorrow morning, your element gets a little card of its own.</p>' +
+    '<p class="fine" style="margin-top:8px">Want your full Four Pillars pattern and your current life chapter? <a href="#waitlist" style="color:var(--accent)">Join the waitlist</a> — the first reading is free.</p>';
   box.scrollIntoView({behavior:'smooth', block:'center'});
 }
 // Waitlist is the Substack subscribe embed above (bazigently.substack.com).
